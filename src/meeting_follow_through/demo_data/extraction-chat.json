@@ -1,0 +1,87 @@
+{
+  "source_id": "garden-chat-2026-12-03",
+  "items": [
+    {
+      "title": "Book the library annex for the seed swap",
+      "kind": "action",
+      "owner": "Sam",
+      "due_quote": "by Dec 12",
+      "lines": [
+        2
+      ],
+      "quotes": [
+        "I'll book the library annex for the seed swap by Dec 12."
+      ]
+    },
+    {
+      "title": "Update the volunteer sign-up sheet",
+      "kind": "action",
+      "owner": "Dana",
+      "due_quote": "by Monday",
+      "lines": [
+        3
+      ],
+      "quotes": [
+        "I'll update the volunteer sign-up sheet by Monday."
+      ]
+    },
+    {
+      "title": "Ask Priya about the pollinator bed budget",
+      "kind": "action",
+      "owner": "Lee",
+      "due_quote": "by Dec 15",
+      "lines": [
+        6
+      ],
+      "quotes": [
+        "I'll ask Priya about the pollinator bed budget by Dec 15."
+      ]
+    },
+    {
+      "title": "Find someone to water the greenhouse while Sam is away",
+      "kind": "question",
+      "owner": null,
+      "due_quote": null,
+      "lines": [
+        5
+      ],
+      "quotes": [
+        "Can someone water the greenhouse while I'm away?"
+      ]
+    },
+    {
+      "title": "Draft the newsletter blurb",
+      "kind": "action",
+      "owner": "Dana",
+      "due_quote": "by Friday",
+      "lines": [
+        7
+      ],
+      "quotes": [
+        "I'll still draft the newsletter blurb by Friday."
+      ]
+    }
+  ],
+  "completions": [
+    {
+      "item_id": "MFT-0001",
+      "lines": [
+        1
+      ],
+      "quote": "Sent the revised compost quote to the board just now."
+    },
+    {
+      "item_id": "MFT-0004",
+      "lines": [
+        4
+      ],
+      "quote": "The new lock is installed."
+    }
+  ],
+  "not_tasks": [
+    {
+      "line": 4,
+      "reason": "status update, not finished"
+    }
+  ]
+}

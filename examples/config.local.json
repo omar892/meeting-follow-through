@@ -1,0 +1,12 @@
+{
+  "state_dir": "./mft-data",
+  "store": {"type": "local"},
+  "roster": [
+    {"name": "Dana Ortiz", "aliases": ["Dana"]},
+    {"name": "Priya Nair", "aliases": ["Priya"]},
+    {"name": "Sam Okafor", "aliases": ["Sam"]},
+    {"name": "Lee Chen", "aliases": ["Lee"]}
+  ],
+  "approvers": ["Dana Ortiz"],
+  "brief": {"max_per_section": 5, "approval_ttl_hours": 72}
+}

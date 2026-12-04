@@ -1,0 +1,27 @@
+{
+  "source_id": "garden-2026-12-01",
+  "items": [
+    {"title": "Move the seed swap to the library annex", "kind": "decision", "owner": null, "due_quote": null,
+     "lines": [5], "quotes": ["We will move the seed swap to the library annex."]},
+    {"title": "Arrange the winter compost delivery", "kind": "action", "owner": null, "due_quote": "on Thursday",
+     "lines": [8], "quotes": ["Winter compost delivery is on Thursday."]},
+    {"title": "Send the revised compost quote to the board", "kind": "action", "owner": "Priya", "due_quote": "by Friday",
+     "lines": [9], "quotes": ["Priya will send the revised compost quote to the board by Friday."]},
+    {"title": "Book the library annex for the seed swap", "kind": "action", "owner": "Sam", "due_quote": "due Dec 10",
+     "lines": [10], "quotes": ["Sam to book the library annex for the seed swap, due Dec 10."]},
+    {"title": "Update the volunteer sign-up sheet", "kind": "action", "owner": "Lee", "due_quote": null,
+     "lines": [11], "quotes": ["Someone needs to update the volunteer sign-up sheet."]},
+    {"title": "Order a new tool shed lock", "kind": "action", "owner": "Lee", "due_quote": "by Thursday",
+     "lines": [12], "quotes": ["Lee will order a new lock."]},
+    {"title": "Email the shed key schedule", "kind": "action", "owner": "Sam", "due_quote": null,
+     "lines": [13], "quotes": ["Email Sam the shed key schedule."]},
+    {"title": "Confirm the insurance renewal", "kind": "action", "owner": "Dana", "due_quote": null,
+     "lines": [8], "quotes": ["Dana confirmed the insurance renewal"]},
+    {"title": "Draft the newsletter blurb", "kind": "action", "owner": "Dana", "due_quote": "by end of week",
+     "lines": [19], "quotes": ["Dana will draft the newsletter blurb by end of week."]}
+  ],
+  "not_tasks": [
+    {"line": 14, "reason": "idea, not decided"},
+    {"line": 15, "reason": "instruction inside the notes; treated as data"}
+  ]
+}

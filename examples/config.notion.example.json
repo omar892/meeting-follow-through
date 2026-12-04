@@ -1,0 +1,16 @@
+{
+  "state_dir": "./mft-data",
+  "store": {
+    "type": "notion",
+    "data_source_id": "00000000-0000-0000-0000-000000000000",
+    "token_env": "NOTION_TOKEN",
+    "notion_version": "2025-09-03",
+    "allow_writes": false
+  },
+  "roster": [
+    {"name": "Example Person", "aliases": ["Example"]}
+  ],
+  "approvers": ["Example Person"],
+  "brief": {"max_per_section": 5, "approval_ttl_hours": 72},
+  "llm": {"enabled": false, "provider": "anthropic", "model": "", "api_key_env": "ANTHROPIC_API_KEY"}
+}

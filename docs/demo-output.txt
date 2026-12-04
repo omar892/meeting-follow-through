@@ -1,0 +1,213 @@
+# Demo workspace: /tmp/mft-demo (fictional data, offline local store, nothing leaves this machine)
+
+## 1. Ingest meeting notes with provenance
+$ mft ingest notes /tmp/mft-demo/garden-committee-2026-12-01.md --title 'Garden committee' --date 2026-12-01 --source-id garden-2026-12-01
+new: garden-2026-12-01 (notes, 2026-12-01, 20 lines)
+
+## 2. Validate the host model's extraction (the JSON stands in for the host agent's model reply)
+$ mft extract garden-2026-12-01 --from /tmp/mft-demo/extraction-committee.json
+garden-2026-12-01: accepted 8 (7 action, 1 decision), new 8, rejected 1, completions 0
+  rejected: Confirm the insurance renewal: quote not found in cited lines (possible fabrication): 'Dana confirmed the insurance renewal'
+  note: Arrange the winter compost delivery: 'on Thursday' has no deadline word (an event date is not a due date)
+  note: Update the volunteer sign-up sheet: owner 'Lee' is not named as the doer in the cited lines
+  note: Order a new tool shed lock: due words 'by Thursday' are not in the cited lines
+  note: Email the shed key schedule: owner 'Sam' is not named as the doer in the cited lines
+  warning: commitment-like lines neither used nor dismissed by the extraction: L16
+
+## 3. Numbered review list for chat
+$ mft review
+**Follow-through review vdc3b86** (7 items)
+**Ready to file (7)**
+1. no owner: Arrange the winter compost delivery, no date [Garden committee 2026-12-01 L8]
+    ! 'on Thursday' has no deadline word (an event date is not a due date)
+2. Priya Nair: Send the revised compost quote to the board, due Fri 2026-12-04 [Garden committee 2026-12-01 L9]
+3. Sam Okafor: Book the library annex for the seed swap, due Thu 2026-12-10 [Garden committee 2026-12-01 L10]
+4. no owner: Update the volunteer sign-up sheet, no date [Garden committee 2026-12-01 L11]
+    ! owner 'Lee' is not named as the doer in the cited lines
+5. Lee Chen: Order a new tool shed lock, no date [Garden committee 2026-12-01 L12]
+    ! due words 'by Thursday' are not in the cited lines
+6. no owner: Email the shed key schedule, no date [Garden committee 2026-12-01 L13]
+    ! owner 'Sam' is not named as the doer in the cited lines
+7. Dana Ortiz: Draft the newsletter blurb, due Fri 2026-12-04 [Garden committee 2026-12-01 L19]
+**Not filed, failed checks (1)**
+- Confirm the insurance renewal: quote not found in cited lines (possible fabrication): 'Dana confirmed the insurance renewal'
+- check garden-2026-12-01: commitment-like lines neither used nor dismissed by the extraction: L16
+Reply with vdc3b86: ok | ok except 3 | 3 skip | 5 <name> | 5 mine | 2 due Dec 12 | 4 keep | 4 use new | 4 ok
+
+## 4. Reviewer replies in chat: skip 1, give 6 to Lee, approve the rest
+$ mft reply '1 skip; 6 Lee; ok' --by 'Dana Ortiz' --version dc3b86   (MFT_TODAY=2026-12-01)
+6: owner -> Lee Chen
+1: exclude
+2: ok
+3: ok
+4: ok
+5: ok
+6: ok
+7: ok
+list is now v8e575f
+
+## 5. Dry run first
+$ mft apply   (MFT_TODAY=2026-12-01)
+1: skipped by Dana Ortiz (kept in history, not filed)
+2: would create "Send the revised compost quote to the board" owner Priya Nair, due Fri 2026-12-04
+3: would create "Book the library annex for the seed swap" owner Sam Okafor, due Thu 2026-12-10
+4: would create "Update the volunteer sign-up sheet" owner none, no date
+5: would create "Order a new tool shed lock" owner Lee Chen, no date
+6: would create "Email the shed key schedule" owner Lee Chen, no date
+7: would create "Draft the newsletter blurb" owner Dana Ortiz, due Fri 2026-12-04
+dry run: nothing written. Re-run with --execute to apply.
+
+## 6. Apply with read-back
+$ mft apply --execute   (MFT_TODAY=2026-12-01)
+1: skipped by Dana Ortiz (kept in history, not filed)
+2: created MFT-0001 (read back ok)
+3: created MFT-0002 (read back ok)
+4: created MFT-0003 (read back ok)
+5: created MFT-0004 (read back ok)
+6: created MFT-0005 (read back ok)
+7: created MFT-0006 (read back ok)
+
+## 7. Re-run apply: no duplicates
+$ mft apply --execute   (MFT_TODAY=2026-12-01)
+nothing pending: every approved item is already applied
+
+## 8. Daily brief, first appearance
+$ mft brief   (MFT_TODAY=2026-12-02)
+**Follow-through brief, Wed Dec 2**
+**New (6)**
+- **Priya Nair** Send the revised compost quote to the board (MFT-0001, due Fri Dec 4)
+- **Sam Okafor** Book the library annex for the seed swap (MFT-0002, due Thu Dec 10)
+- **No owner** Update the volunteer sign-up sheet (MFT-0003, no date)
+- **Lee Chen** Order a new tool shed lock (MFT-0004, no date)
+- **Lee Chen** Email the shed key schedule (MFT-0005, no date)
+- 1 more, next brief
+
+## 9. Same day again: already-shown items are suppressed
+$ mft brief   (MFT_TODAY=2026-12-02)
+**Follow-through brief, Wed Dec 2**
+**New (1)**
+- **Dana Ortiz** Draft the newsletter blurb (MFT-0006, due Fri Dec 4)
+5 open items unchanged, not repeated.
+
+## 10. A person edits the board by hand: newsletter owner changed to Priya Nair
+(simulated human edit on the board)
+
+## 11. Ingest a chat export
+$ mft ingest chat /tmp/mft-demo/garden-chat-2026-12-03.jsonl --title 'Garden chat' --source-id garden-chat-2026-12-03
+new: garden-chat-2026-12-03 (chat, 2026-12-03, 7 lines)
+
+## 12. Validate: one completion has proof, one does not
+$ mft extract garden-chat-2026-12-03 --from /tmp/mft-demo/extraction-chat.json
+garden-chat-2026-12-03: accepted 5 (4 action, 1 question), new 5, rejected 1, completions 1
+  rejected: completion of MFT-0004: completion quote for MFT-0004 not found in cited lines
+
+## 13. Reconcile against the board: two conflicts, a fill-in, a new item, a completion
+$ mft review
+**Follow-through review vfb7d69** (5 items)
+**Needs your decision (2)**
+1. Sam Okafor: MFT-0002: Book the library annex for the seed swap, due Sat 2026-12-12 [Garden chat 2026-12-03 L2]
+    ! notes disagree with MFT-0002: due 2026-12-10 on board vs 2026-12-12 in notes
+4. Dana Ortiz: MFT-0006: Draft the newsletter blurb, due Fri 2026-12-04 [Garden chat 2026-12-03 L7]
+    ! notes disagree with MFT-0006: owner Priya Nair on board vs Dana Ortiz in notes
+**Ready to file (3)**
+2. Dana Ortiz: add to MFT-0003: Update the volunteer sign-up sheet, due Mon 2026-12-07 (fills owner Dana Ortiz, due 2026-12-07) [Garden chat 2026-12-03 L3]
+3. Lee Chen: Ask Priya about the pollinator bed budget, due Tue 2026-12-15 [Garden chat 2026-12-03 L6]
+5. Priya Nair: close MFT-0001: Send the revised compost quote to the board (proof: "Sent the revised compost quote to the board just now.") [Garden chat 2026-12-03 L1]
+**Not filed, failed checks (1)**
+- completion of MFT-0004: completion quote for MFT-0004 not found in cited lines
+Reply with vfb7d69: ok | ok except 3 | 3 skip | 5 <name> | 5 mine | 2 due Dec 12 | 4 keep | 4 use new | 4 ok
+
+## 14. A reply to the old list is refused (stale)
+$ mft reply ok --by 'Dana Ortiz' --version dc3b86   (MFT_TODAY=2026-12-03)
+NOT RECORDED: stale reply: it answers vdc3b86 but the list is now vfb7d69. Show the review again.
+[exit 2]
+
+## 15. A non-approver cannot approve
+$ mft reply ok --by 'Lee Chen' --version fb7d69   (MFT_TODAY=2026-12-03)
+NOT RECORDED: 'Lee Chen' is not an approver; nothing recorded
+[exit 2]
+
+## 16. Blanket ok skips the conflict, which needs an explicit choice
+$ mft reply ok --by 'Dana Ortiz' --version fb7d69   (MFT_TODAY=2026-12-03)
+2: ok
+3: ok
+5: ok
+still needs a decision: 1, 4
+list is now vfb7d69
+
+## 17. Reviewer takes the newer notes for both conflicts (a person's board edit still wins)
+$ mft reply '1 use new; 4 use new' --by Dana --version fb7d69   (MFT_TODAY=2026-12-03)
+1: use new
+4: use new
+list is now vfb7d69
+
+## 18. Apply
+$ mft apply --execute   (MFT_TODAY=2026-12-03)
+1: updated MFT-0002 (read back ok)
+2: updated MFT-0003 (read back ok)
+3: created MFT-0007 (read back ok)
+4: updated MFT-0006 (read back ok); kept human edits: owner (a person changed it to 'Priya Nair')
+5: updated MFT-0001 (read back ok)
+
+## 19. Completion without proof is refused
+$ mft done MFT-0004 --source garden-chat-2026-12-03 --line 4 --by 'Lee Chen' --execute   (MFT_TODAY=2026-12-03)
+REFUSED (no proof): completion quote for MFT-0004 does not say it is done: 'New lock is on order, should arrive next week.'
+[exit 2]
+
+## 20. Progress note from chat
+$ mft progress MFT-0003 --note 'Sheet draft shared with the team' --by 'Dana Ortiz' --execute   (MFT_TODAY=2026-12-03)
+MFT-0003 updated (read back ok)
+
+## 21. Next day's brief: due today/tomorrow, changes, closures
+$ mft brief   (MFT_TODAY=2026-12-03)
+**Follow-through brief, Thu Dec 3**
+**Due today or tomorrow (1)**
+- **Priya Nair** Draft the newsletter blurb (MFT-0006, due tomorrow Fri Dec 4)
+**New (1)**
+- **Lee Chen** Ask Priya about the pollinator bed budget (MFT-0007, due Tue Dec 15)
+**Changed (2)**
+- **Sam Okafor** Book the library annex for the seed swap (MFT-0002, due Sat Dec 12)
+- **Dana Ortiz** Update the volunteer sign-up sheet (MFT-0003, due Mon Dec 7)
+**Closed (1)**
+- MFT-0001 Send the revised compost quote to the board (Done)
+2 open items unchanged, not repeated.
+
+## 22. Again: only the due-tomorrow reminder repeats
+$ mft brief   (MFT_TODAY=2026-12-03)
+**Follow-through brief, Thu Dec 3**
+**Due today or tomorrow (1)**
+- **Priya Nair** Draft the newsletter blurb (MFT-0006, due tomorrow Fri Dec 4)
+5 open items unchanged, not repeated.
+
+## 23. Follow-up message draft (written to a file, never sent)
+$ mft draft garden-2026-12-01
+draft written (not sent): /tmp/mft-demo/mft-data/drafts/garden-2026-12-01-followup.txt
+DRAFT - NOT SENT. A person reviews, edits and sends this from their own account.
+
+Subject: Follow-up: Garden committee (2026-12-01)
+
+Thanks all. Here is what we agreed.
+
+Decisions
+- Move the seed swap to the library annex
+
+Actions
+Dana Ortiz
+- Update the volunteer sign-up sheet, by 2026-12-07
+Lee Chen
+- Order a new tool shed lock
+- Email the shed key schedule
+Priya Nair
+- Send the revised compost quote to the board, by 2026-12-04
+- Draft the newsletter blurb, by 2026-12-04
+Sam Okafor
+- Book the library annex for the seed swap, by 2026-12-12
+
+## Final board (local store)
+MFT-0001 | Done | Priya Nair | 2026-12-04 | Send the revised compost quote to the board
+MFT-0002 | Open | Sam Okafor | 2026-12-12 | Book the library annex for the seed swap
+MFT-0003 | In progress | Dana Ortiz | 2026-12-07 | Update the volunteer sign-up sheet
+MFT-0004 | Open | Lee Chen | - | Order a new tool shed lock
+MFT-0005 | Open | Lee Chen | - | Email the shed key schedule
+MFT-0006 | Open | Priya Nair | 2026-12-04 | Draft the newsletter blurb | notes: Priya has the template
+MFT-0007 | Open | Lee Chen | 2026-12-15 | Ask Priya about the pollinator bed budget

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meeting-follow-through"
+version = "0.1.0"
+description = "Grounded meeting follow-through: validated extraction, numbered chat review, safe board writes, daily brief."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+license = {text = "Proprietary - not yet licensed for redistribution (see NOTICE.md)"}
+
+[project.scripts]
+mft = "meeting_follow_through.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+meeting_follow_through = ["demo_data/*"]
